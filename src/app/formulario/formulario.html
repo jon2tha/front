@@ -1,0 +1,43 @@
+
+<main class="tarjeta">
+  <header>
+    <h1>Registro de usuario</h1>
+    <p>Completa tu información básica</p>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="enviar()" (input)="enviado = false" novalidate>
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" formControlName="nombre" placeholder="Ana Gómez"
+             [class.error]="invalido('nombre')" />
+      @if (invalido('nombre')) { <small>El nombre es obligatorio</small> }
+    </div>
+
+    <div class="campo">
+      <label for="correo">Correo electrónico</label>
+      <input id="correo" type="email" formControlName="correo" placeholder="ana@correo.com"
+             [class.error]="invalido('correo')" />
+      @if (invalido('correo')) { <small>Escribe un correo válido</small> }
+    </div>
+
+    <div class="campo">
+      <label for="telefono">Número de teléfono</label>
+      <input id="telefono" type="tel" formControlName="telefono" placeholder="300 123 4567"
+             [class.error]="invalido('telefono')" />
+      @if (invalido('telefono')) { <small>Entre 7 y 15 caracteres: números y espacios</small> }
+    </div>
+
+    <div class="campo">
+      <label for="direccion">Dirección</label>
+      <input id="direccion" formControlName="direccion" placeholder="Calle 10 # 5-20"
+             [class.error]="invalido('direccion')" />
+      @if (invalido('direccion')) { <small>La dirección es obligatoria</small> }
+    </div>
+
+    <button type="submit">Enviar</button>
+  </form>
+
+  @if (enviado) {
+    <p class="exito" role="status"> La información se ha enviado correctamente</p>
+  }
+</main>
